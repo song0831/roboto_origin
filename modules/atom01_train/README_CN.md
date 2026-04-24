@@ -61,13 +61,28 @@ python robolab/scripts/tools/list_envs.py
 
 ### 训练
 ```bash
-python robolab/scripts/rsl_rl/train.py --task=<ENV_NAME> --headless --logger=tensorboard --num_envs=8192
+python robolab/scripts/rsl_rl/train.py --task=Atom01-Flat --headless --logger=tensorboard --num_envs=8192
 ```
 
 ### 测试
 ```bash
-python robolab/scripts/rsl_rl/play.py --task=<ENV_NAME> --num_envs=1
+python robolab/scripts/rsl_rl/play.py --task=Atom01-Flat --num_envs=1
 ```
+
+### 任务说明与对应命令
+
+> 下表给出每个任务的功能定位，以及可直接运行的训练和 Play 命令。
+
+| 任务 | 功能说明 | 训练命令 | Play命令 |
+|---|---|---|---|
+| `Atom01-AttnEnc` | 注意力编码器感知任务（融合高度扫描等感知信息），用于提升复杂地形下的落脚与通过能力。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-AttnEnc --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-AttnEnc --num_envs=1` |
+| `Atom01-Flat` | 基础平地/规则地形运动控制任务，适合作为基线训练。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Flat --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Flat --num_envs=1` |
+| `Atom01-Rough` | 粗糙地形运动任务（启用地形感知），用于训练地形适应与鲁棒行走。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Rough --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Rough --num_envs=1` |
+| `Atom01-Interrupt` | 干扰鲁棒任务（对部分关节施加中断/扰动），用于提升受扰动时稳定性。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Interrupt --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Interrupt --num_envs=1` |
+| `Atom01-AMP` | AMP 模仿学习任务（结合运动数据先验），用于学习更自然的运动风格。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-AMP --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-AMP --num_envs=1` |
+| `Atom01-AMP-Play` | AMP 演示配置（通常用于策略回放与可视化验证，默认更偏展示场景）。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-AMP-Play --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-AMP-Play --num_envs=1` |
+| `Atom01-BeyondMimic` | BeyondMimic 轨迹跟踪任务（全身动作模仿），用于高保真动作复现。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-BeyondMimic --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-BeyondMimic --num_envs=1` |
+| `Atom01-Getup-Mimic` | 起身专项模仿任务（如从地面恢复姿态），用于提升起身动作稳定性。 | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Getup-Mimic --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Getup-Mimic --num_envs=1` |
 
 ### Sim2Sim
 ```bash

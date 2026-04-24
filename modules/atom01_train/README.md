@@ -61,13 +61,28 @@ python robolab/scripts/tools/list_envs.py
 
 ### Train
 ```bash
-python robolab/scripts/rsl_rl/train.py --task=<ENV_NAME> --headless --logger=tensorboard --num_envs=8192
+python robolab/scripts/rsl_rl/train.py --task=Atom01-Flat --headless --logger=tensorboard --num_envs=8192
 ```
 
 ### Play
 ```bash
-python robolab/scripts/rsl_rl/play.py --task=<ENV_NAME> --num_envs=1
+python robolab/scripts/rsl_rl/play.py --task=Atom01-Flat --num_envs=1
 ```
+
+### Task Descriptions and Commands
+
+> The table below lists each task, its purpose, and ready-to-run Train/Play commands.
+
+| Task | Purpose | Train command | Play command |
+|---|---|---|---|
+| `Atom01-AttnEnc` | Attention-encoder perception task (uses terrain perception features) for better foothold and traversal on complex terrain. | `python robolab/scripts/rsl_rl/train.py --task=Atom01-AttnEnc --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-AttnEnc --num_envs=1` |
+| `Atom01-Flat` | Base locomotion task on flat/regular terrain, suitable as a baseline. | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Flat --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Flat --num_envs=1` |
+| `Atom01-Rough` | Rough-terrain locomotion task (with terrain sensing) for terrain adaptation and robust walking. | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Rough --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Rough --num_envs=1` |
+| `Atom01-Interrupt` | Disturbance-robustness task (joint interruption/perturbation) to improve stability under interference. | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Interrupt --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Interrupt --num_envs=1` |
+| `Atom01-AMP` | AMP imitation-learning task (motion-prior guided RL) for more natural motion styles. | `python robolab/scripts/rsl_rl/train.py --task=Atom01-AMP --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-AMP --num_envs=1` |
+| `Atom01-AMP-Play` | AMP play/demo configuration (typically for policy playback and visualization). | `python robolab/scripts/rsl_rl/train.py --task=Atom01-AMP-Play --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-AMP-Play --num_envs=1` |
+| `Atom01-BeyondMimic` | BeyondMimic full-body trajectory imitation task for high-fidelity motion reproduction. | `python robolab/scripts/rsl_rl/train.py --task=Atom01-BeyondMimic --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-BeyondMimic --num_envs=1` |
+| `Atom01-Getup-Mimic` | Specialized get-up imitation task (recover from ground poses) for get-up robustness. | `python robolab/scripts/rsl_rl/train.py --task=Atom01-Getup-Mimic --headless --logger=tensorboard --num_envs=8192` | `python robolab/scripts/rsl_rl/play.py --task=Atom01-Getup-Mimic --num_envs=1` |
 
 ### Sim2Sim
 ```bash
